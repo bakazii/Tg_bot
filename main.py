@@ -1,4 +1,5 @@
 import asyncio
+import json
 import random
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import Command
@@ -7,7 +8,9 @@ player_ids = []
 player_roles = []
 votes = {}
 is_voting = False
-API_TOKEN = '8746028153:AAHSxXC-CbSQ0kuccBX2gMldl3qUvpWW9_4'
+with open('token.json','r') as f:
+    token = json.load(f)
+API_TOKEN = token["Bot_TOKEN"]
 
 with open('list_object.txt', 'r', encoding='utf-8') as f:
     all_locations = [line.strip() for line in f.readlines()]
